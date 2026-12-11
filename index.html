@@ -1,29 +1,363 @@
 
+
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jesús Garita | Portafolio</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Portafolio profesional de Jesús Garita.
+          Desarrollo de software, informática y soporte TIC.">
+
+    <title>Jesús Garita | Portafolio profesional</title>
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+
+    <script src="assets/js/main.js" defer></script>
 </head>
+
 <body>
 
-    <h1>Jesús Eduardo Garita Obando</h1>
+    <!-- Barra de navegación -->
+    <header class="header">
 
-    <h2>Portafolio profesional de informática</h2>
+        <nav class="navbar container">
 
-    <p>Desarrollo de software, soporte TIC y ciberseguridad.</p>
+            <a class="logo" href="#inicio">
+                JG &lt;/&gt;
+            </a>
 
-    <h2>Mis proyectos</h2>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#proyectos">Proyectos</a></li>
+                <li><a href="#perfil">Perfil</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
 
-    <ul>
-        <li>AutoTec.Web</li>
-        <li>BingoInfinity</li>
-        <li>Hotel Management</li>
-        <li>Spring Boot Security API</li>
-        <li>Lethe Knowledge System</li>
-        <li>FileOverlord Incident</li>
-    </ul>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Presentación personal -->
+        <section id="inicio" class="hero container">
+
+            <span class="eyebrow">
+                PORTAFOLIO PROFESIONAL
+            </span>
+
+            <h1>Jesús Eduardo<br>Garita Obando.</h1>
+
+            <h2>Desarrollo de software | Informática | TIC</h2>
+
+            <p>
+                Construyendo soluciones tecnológicas
+                para problemas reales, aplicando principios
+                de arquitectura, seguridad y calidad
+                de software.
+            </p>
+
+            <div class="hero-actions">
+
+                <a href="#proyectos" class="btn btn-primary">
+                    Explorar proyectos
+                </a>
+
+                <a href="https://github.com/JegorFG"
+                   class="btn btn-secondary"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    GitHub
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- Proyectos -->
+        <section id="proyectos" class="section container">
+
+            <span class="eyebrow">01 / PROYECTOS</span>
+
+            <h2>Proyectos destacados</h2>
+
+            <div class="project-grid">
+
+                <article class="project-card">
+                    <span class="category">Aplicación web</span>
+                    <h3>AutoTec.Web</h3>
+                    <p>
+                        Sistema de gestión académica,
+                        matrículas, grupos y pagos.
+                    </p>
+                    <span class="technology">
+                        ASP.NET Core · EF Core · SQLite
+                    </span>
+                </article>
+
+                <article class="project-card">
+                    <span class="category">Escritorio</span>
+                    <h3>BingoInfinity</h3>
+                    <p>
+                        Aplicación multiplataforma para
+                        la organización de bingos.
+                    </p>
+                    <span class="technology">
+                        C# · .NET · Avalonia UI
+                    </span>
+                </article>
+
+                <article class="project-card">
+                    <span class="category">Aplicación web</span>
+                    <h3>Hotel Management</h3>
+                    <p>
+                        Sistema de gestión hotelera
+                        y control de reservaciones.
+                    </p>
+                    <span class="technology">
+                        ASP.NET Core MVC · REST API
+                    </span>
+                </article>
+
+                <article class="project-card">
+                    <span class="category">Backend</span>
+                    <h3>Spring Boot Security API</h3>
+                    <p>
+                        API REST con autenticación
+                        y autorización mediante JWT.
+                    </p>
+                    <span class="technology">
+                        Java · Spring Boot · JWT
+                    </span>
+                </article>
+
+                <article class="project-card">
+                    <span class="category">Investigación</span>
+                    <h3>FileOverlord Incident</h3>
+                    <p>
+                        Investigación y mitigación de
+                        un incidente en Windows.
+                    </p>
+                    <span class="technology">
+                        Windows · Procmon · Seguridad
+                    </span>
+                </article>
+
+                <article class="project-card">
+                    <span class="category">Arquitectura</span>
+                    <h3>Lethe Knowledge System</h3>
+                    <p>
+                        Marco de gestión del conocimiento,
+                        protocolos y arquitectura cognitiva.
+                    </p>
+                    <span class="technology">
+                        IA · ADR · Arquitectura
+                    </span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Perfil profesional -->
+        <section id="perfil" class="section container">
+
+            <span class="eyebrow">02 / PERFIL</span>
+
+            <h2>Sobre mí</h2>
+
+            <p>
+                Diplomado en Informática, con experiencia
+                en el sector público, desarrollo de
+                aplicaciones, docencia en programación
+                y resolución de problemas tecnológicos.
+            </p>
+
+            <div class="skills">
+                <span>C#</span>
+                <span>.NET</span>
+                <span>Java</span>
+                <span>SQL</span>
+                <span>Git</span>
+                <span>Redes</span>
+                <span>Ciberseguridad</span>
+            </div>
+
+        </section>
+
+
+        <!-- Formulario de contacto -->
+        <section id="contacto" class="section container">
+
+            <span class="eyebrow">03 / CONTACTO</span>
+
+            <h2>Hablemos de tu próximo proyecto</h2>
+
+            <p>
+                ¿Tienes una oportunidad laboral,
+                una propuesta o necesitas una solución
+                tecnológica? Puedes contactarme.
+            </p>
+
+            <form id="contact-form"
+                class="contact-form"
+                action="https://formspree.io/f/mljnjgld"
+                method="POST">
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label for="name">Nombre completo</label>
+
+                        <input type="text"
+                            id="name"
+                            name="name"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="100"
+                            required>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="email">Correo electrónico</label>
+
+                        <input type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            maxlength="254"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="subject">Motivo del contacto</label>
+
+                    <select id="subject"
+                            name="subject"
+                            required>
+
+                        <option value="" disabled selected>
+                            Selecciona una opción
+                        </option>
+
+                        <option value="Oportunidad laboral">
+                            Oportunidad laboral
+                        </option>
+
+                        <option value="Proyecto de software">
+                            Proyecto de software
+                        </option>
+
+                        <option value="Soporte TIC">
+                            Soporte TIC
+                        </option>
+
+                        <option value="Consulta académica">
+                            Consulta académica
+                        </option>
+
+                        <option value="Otro">
+                            Otro
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="message">Mensaje</label>
+
+                    <textarea id="message"
+                            name="message"
+                            rows="6"
+                            minlength="10"
+                            maxlength="2000"
+                            required></textarea>
+
+                </div>
+
+                <!-- Honeypot: protección básica contra bots -->
+                <input type="text"
+                    name="_gotcha"
+                    class="honeypot"
+                    tabindex="-1"
+                    autocomplete="off"
+                    aria-hidden="true">
+
+                <label class="consent">
+
+                    <input type="checkbox"
+                        name="consent"
+                        value="accepted"
+                        required>
+
+                    <span>
+                        Acepto que mis datos sean utilizados
+                        para responder a mi consulta.
+                    </span>
+
+                </label>
+
+                <p class="privacy-note">
+                    Los mensajes se procesan mediante Formspree.
+                    No incluyas contraseñas, datos bancarios
+                    ni información confidencial.
+                </p>
+
+                <button type="submit"
+                        id="submit-button"
+                        class="btn btn-primary">
+
+                    Enviar mensaje
+
+                </button>
+
+                <p id="form-status"
+                role="status"
+                aria-live="polite"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <h2>Contacto</h2>
+
+            <p>Disponible para oportunidades profesionales
+               y proyectos tecnológicos.</p>
+
+            <a href="https://github.com/JegorFG">
+                GitHub
+            </a>
+
+            <p>
+                &copy; <span id="year"></span>
+                Jesús Eduardo Garita Obando.
+            </p>
+
+        </div>
+
+    </footer>
 
 </body>
+
 </html>

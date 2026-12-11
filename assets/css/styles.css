@@ -1,0 +1,411 @@
+
+/* =========================
+   Variables globales
+   ========================= */
+
+:root {
+    --background: #0b1220;
+    --surface: #141f30;
+    --primary: #67e8f9;
+    --text: #e2e8f0;
+    --muted: #a8b8cf;
+    --border: #2a3950;
+}
+
+/* =========================
+   Configuración general
+   ========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 5px;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* =========================
+   Navegación
+   ========================= */
+
+.header {
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 75px;
+}
+
+.logo {
+    font-family: monospace;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    padding: 0;
+}
+
+.nav-links a {
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+/* =========================
+   Presentación principal
+   ========================= */
+
+.hero {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.eyebrow {
+    color: var(--primary);
+    font-family: monospace;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 70px);
+    line-height: 1.15;
+    margin: 24px 0;
+}
+
+.hero h2 {
+    color: var(--primary);
+    font-size: 22px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 650px;
+    font-size: 18px;
+}
+
+/* =========================
+   Botones
+   ========================= */
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 7px;
+    font-weight: bold;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: var(--background);
+}
+
+.btn-secondary {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn:hover {
+    opacity: 0.85;
+}
+
+/* =========================
+   Secciones
+   ========================= */
+
+.section {
+    padding-top: 65px;
+    padding-bottom: 65px;
+    border-top: 1px solid var(--border);
+}
+
+.section h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   Tarjetas de proyectos
+   ========================= */
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.project-card {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 25px;
+    transition: transform 0.2s,
+                border-color 0.2s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--primary);
+}
+
+.project-card h3 {
+    font-size: 22px;
+    margin: 12px 0;
+}
+
+.project-card p {
+    color: var(--muted);
+}
+
+.category {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--primary);
+}
+
+.technology {
+    color: var(--primary);
+    font-size: 13px;
+}
+
+/* =========================
+   Habilidades
+   ========================= */
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.skills span {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 16px;
+    color: var(--primary);
+}
+
+/* =========================
+   Pie de página
+   ========================= */
+
+.footer {
+    border-top: 1px solid var(--border);
+    padding: 40px 0;
+    color: var(--muted);
+}
+
+/* =========================
+   Diseño adaptable
+   ========================= */
+
+@media (max-width: 900px) {
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-direction: column;
+        padding: 15px 0;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .project-card {
+        transition: none;
+    }
+
+    .project-card:hover {
+        transform: none;
+    }
+
+}
+
+
+/* =========================
+   Formulario de contacto
+   ========================= */
+
+.contact-form {
+    max-width: 800px;
+    margin-top: 30px;
+    padding: 30px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-weight: bold;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--background);
+    color: var(--text);
+    font: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.consent input {
+    accent-color: var(--primary);
+}
+
+.privacy-note {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+.contact-form button {
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+.contact-form button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Campo trampa para bots */
+
+.honeypot {
+    display: none;
+}
+
+/* Estado del envío */
+
+#form-status {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+#form-status.success {
+    color: #4ade80;
+}
+
+#form-status.error {
+    color: #f87171;
+}
+
+/* Adaptación para celulares */
+
+@media (max-width: 600px) {
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .contact-form {
+        padding: 18px;
+    }
+
+}
