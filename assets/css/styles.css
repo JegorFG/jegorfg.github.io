@@ -409,3 +409,223 @@ a:focus-visible {
     }
 
 }
+
+/* =========================
+   Docencia y formación
+   ========================= */
+
+.hero h1.hero-heading {
+    color: var(--primary);
+    font-size: 22px;
+    line-height: 1.4;
+    margin: 0.83em 0;
+}
+
+.teaching-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
+    gap: 32px;
+    margin-top: 28px;
+    padding: clamp(20px, 4vw, 36px);
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.teaching-card h3 {
+    margin: 10px 0;
+    font-size: clamp(22px, 3vw, 30px);
+    line-height: 1.25;
+}
+
+.teaching-card p,
+.course-intro,
+.course-section > p {
+    color: var(--muted);
+}
+
+.teaching-card .teaching-context {
+    color: var(--primary);
+    font-size: 14px;
+}
+
+.teaching-card .skills span {
+    background-color: var(--background);
+    padding: 5px 12px;
+    font-size: 14px;
+}
+
+.teaching-aside {
+    display: flex;
+    align-items: center;
+    padding-left: 32px;
+    border-left: 1px solid var(--border);
+}
+
+.teaching-facts {
+    width: 100%;
+    margin: 0;
+}
+
+.teaching-facts div + div {
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+}
+
+.teaching-facts dt {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.teaching-facts dd {
+    margin: 3px 0 0;
+    font-size: 18px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.course-hero {
+    padding: 55px 0 50px;
+}
+
+.course-hero h1 {
+    max-width: 900px;
+    font-size: clamp(32px, 5vw, 55px);
+    line-height: 1.12;
+    margin: 20px 0;
+}
+
+.course-hero p {
+    max-width: 780px;
+}
+
+.course-back {
+    display: inline-block;
+    margin-bottom: 22px;
+    color: var(--muted);
+}
+
+.course-back:hover {
+    color: var(--primary);
+}
+
+.course-section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+}
+
+.course-section h2 {
+    font-size: clamp(24px, 4vw, 32px);
+    margin: 0 0 20px;
+    line-height: 1.25;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.course-timeline {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 28px;
+    row-gap: 0;
+    list-style: none;
+    counter-reset: course-week;
+    margin: 0;
+    padding: 0;
+}
+
+.course-timeline li {
+    position: relative;
+    counter-increment: course-week;
+    padding: 14px 10px 14px 44px;
+    border-bottom: 1px solid var(--border);
+}
+
+.course-timeline li::before {
+    content: counter(course-week, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 16px;
+    font: 14px monospace;
+    color: var(--primary);
+}
+
+.course-timeline li strong {
+    display: block;
+}
+
+.course-timeline li span {
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.course-list {
+    color: var(--muted);
+    padding-left: 20px;
+}
+
+.course-list li + li {
+    margin-top: 7px;
+}
+
+@media (max-width: 850px) {
+    .navbar {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 24px;
+        padding: 12px 0;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 20px;
+    }
+
+    .teaching-card {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .teaching-aside {
+        border-left: 0;
+        border-top: 1px solid var(--border);
+        padding: 22px 0 0;
+    }
+
+    .teaching-facts {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .teaching-facts div + div {
+        margin: 0;
+        padding: 0;
+        border: 0;
+    }
+}
+
+@media (max-width: 600px) {
+    .course-grid,
+    .course-timeline {
+        grid-template-columns: 1fr;
+    }
+
+    .course-hero {
+        padding: 32px 0 36px;
+    }
+
+    .teaching-facts {
+        grid-template-columns: 1fr;
+    }
+
+    .teaching-facts div + div {
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+    }
+}
