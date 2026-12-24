@@ -1,0 +1,27 @@
+/* Estilos exclusivos de las páginas de BingoInfinity. */
+.product-nav .nav-links { gap: 20px; }
+.product-nav a[aria-current="page"] { color: var(--primary); text-decoration: underline; text-underline-offset: 5px; }
+.product-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); align-items: center; gap: 42px; padding: 64px 0; }
+.product-hero h1 { font-size: clamp(48px, 7vw, 76px); margin: 14px 0; line-height: 1.08; }
+.product-hero h2 { color: var(--primary); font-size: 24px; margin: 10px 0; }
+.product-hero p, .product-copy p, .product-copy li { color: var(--muted); }
+.brand-image { display: block; width: 96px; height: 96px; object-fit: contain; background: #e7eaed; border-radius: 16px; padding: 7px; }
+.product-preview { margin: 0; }
+.product-preview img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 12px; }
+.product-preview figcaption { font-size: 13px; color: var(--muted); margin-top: 10px; }
+.product-copy { max-width: 850px; padding-block: 44px 64px; overflow-wrap: anywhere; }
+.product-copy h1 { font-size: clamp(32px, 5vw, 48px); line-height: 1.2; }
+.product-copy h2 { font-size: 23px; margin-top: 32px; margin-bottom: 12px; }
+.product-copy a:not(.btn) { text-decoration: underline; text-underline-offset: 3px; }
+.product-footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+.product-footer p { margin-bottom: 0; }
+.product-features .project-card:hover { transform: none; }
+.product-copy .project-card { margin-block: 24px; }
+.product-meta { color: var(--muted); font-size: 14px; }
+@media (max-width: 850px) {
+  .product-hero { grid-template-columns: 1fr; gap: 30px; padding-block: 40px; }
+}
+@media (max-width: 600px) {
+  .product-nav .nav-links { gap: 12px; }
+  .product-copy { padding-block: 30px 48px; }
+}

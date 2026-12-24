@@ -1,0 +1,889 @@
+[1mdiff --git a/assets/css/styles.css b/assets/css/styles.css[m
+[1mnew file mode 100644[m
+[1mindex 0000000..8218ea3[m
+[1m--- /dev/null[m
+[1m+++ b/assets/css/styles.css[m
+[36m@@ -0,0 +1,411 @@[m
+[32m+[m
+[32m+[m[32m/* =========================[m
+[32m+[m[32m   Variables globales[m
+[32m+[m[32m   ========================= */[m
+[32m+[m
+[32m+[m[32m:root {[m
+[32m+[m[32m    --background: #0b1220;[m
+[32m+[m[32m    --surface: #141f30;[m
+[32m+[m[32m    --primary: #67e8f9;[m
+[32m+[m[32m    --text: #e2e8f0;[m
+[32m+[m[32m    --muted: #a8b8cf;[m
+[32m+[m[32m    --border: #2a3950;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* =========================[m
+[32m+[m[32m   Configuración general[m
+[32m+[m[32m   ========================= */[m
+[32m+[m
+[32m+[m[32m* {[m
+[32m+[m[32m    box-sizing: border-box;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mhtml {[m
+[32m+[m[32m    scroll-behavior: smooth;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mbody {[m
+[32m+[m[32m    margin: 0;[m
+[32m+[m[32m    background-color: var(--background);[m
+[32m+[m[32m    color: var(--text);[m
+[32m+[m[32m    font-family: Arial, sans-serif;[m
+[32m+[m[32m    line-height: 1.6;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32ma {[m
+[32m+[m[32m    color: var(--primary);[m
+[32m+[m[32m    text-decoration: none;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32ma:focus-visible {[m
+[32m+[m[32m    outline: 2px solid var(--primary);[m
+[32m+[m[32m    outline-offset: 5px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.container {[m
+[32m+[m[32m    width: 90%;[m
+[32m+[m[32m    max-width: 1200px;[m
+[32m+[m[32m    margin: 0 auto;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* =========================[m
+[32m+[m[32m   Navegación[m
+[32m+[m[32m   ========================= */[m
+[32m+[m
+[32m+[m[32m.header {[m
+[32m+[m[32m    border-bottom: 1px solid var(--border);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.navbar {[m
+[32m+[m[32m    display: flex;[m
+[32m+[m[32m    align-items: center;[m
+[32m+[m[32m    justify-content: space-between;[m
+[32m+[m[32m    min-height: 75px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.logo {[m
+[32m+[m[32m    font-family: monospace;[m
+[32m+[m[32m    font-size: 26px;[m
+[32m+[m[32m    font-weight: bold;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.nav-links {[m
+[32m+[m[32m    display: flex;[m
+[32m+[m[32m    gap: 28px;[m
+[32m+[m[32m    list-style: none;[m
+[32m+[m[32m    padding: 0;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.nav-links a {[m
+[32m+[m[32m    color: var(--muted);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.nav-links a:hover {[m
+[32m+[m[32m    color: var(--primary);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* =========================[m
+[32m+[m[32m   Presentación principal[m
+[32m+[m[32m   ========================= */[m
+[32m+[m
+[32m+[m[32m.hero {[m
+[32m+[m[32m    padding-top: 100px;[m
+[32m+[m[32m    padding-bottom: 100px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.eyebrow {[m
+[32m+[m[32m    color: var(--primary);[m
+[32m+[m[32m    font-family: monospace;[m
+[32m+[m[32m    font-size: 14px;[m
+[32m+[m[32m    letter-spacing: 2px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.hero h1 {[m
+[32m+[m[32m    font-size: clamp(38px, 6vw, 70px);[m
+[32m+[m[32m    line-height: 1.15;[m
+[32m+[m[32m    margin: 24px 0;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.hero h2 {[m
+[32m+[m[32m    color: var(--primary);[m
+[32m+[m[32m    font-size: 22px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.hero p {[m
+[32m+[m[32m    color: var(--muted);[m
+[32m+[m[32m    max-width: 650px;[m
+[32m+[m[32m    font-size: 18px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* =========================[m
+[32m+[m[32m   Botones[m
+[32m+[m[32m   ========================= */[m
+[32m+[m
+[32m+[m[32m.hero-actions {[m
+[32m+[m[32m    display: flex;[m
+[32m+[m[32m    flex-wrap: wrap;[m
+[32m+[m[32m    gap: 15px;[m
+[32m+[m[32m    margin-top: 30px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.btn {[m
+[32m+[m[32m    display: inline-block;[m
+[32m+[m[32m    padding: 12px 22px;[m
+[32m+[m[32m    border-radius: 7px;[m
+[32m+[m[32m    font-weight: bold;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.btn-primary {[m
+[32m+[m[32m    background-color: var(--primary);[m
+[32m+[m[32m    color: var(--background);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.btn-secondary {[m
+[32m+[m[32m    border: 1px solid var(--border);[m
+[32m+[m[32m    color: var(--text);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.btn:hover {[m
+[32m+[m[32m    opacity: 0.85;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* =========================[m
+[32m+[m[32m   Secciones[m
+[32m+[m[32m   ========================= */[m
+[32m+[m
+[32m+[m[32m.section {[m
+[32m+[m[32m    padding-top: 65px;[m
+[32m+[m[32m    padding-bottom: 65px;[m
+[32m+[m[32m    border-top: 1px solid var(--border);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.section h2 {[m
+[32m+[m[32m    font-size: 32px;[m
+[32m+[m[32m    margin-bottom: 30px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* =========================[m
+[32m+[m[32m   Tarjetas de proyectos[m
+[32m+[m[32m   ========================= */[m
+[32m+[m
+[32m+[m[32m.project-grid {[m
+[32m+[m[32m    display: grid;[m
+[32m+[m[32m    grid-template-columns: repeat(3, 1fr);[m
+[32m+[m[32m    gap: 24px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.project-card {[m
+[32m+[m[32m    background-color: var(--surface);[m
+[32m+[m[32m    border: 1px solid var(--border);[m
+[32m+[m[32m    border-radius: 12px;[m
+[32m+[m[32m    padding: 25px;[m
+[32m+[m[32m    transition: transform 0.2s,[m
+[32m+[m[32m                border-color 0.2s;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.project-card:hover {[m
+[32m+[m[32m    transform: translateY(-5px);[m
+[32m+[m[32m    border-color: var(--primary);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.project-card h3 {[m
+[32m+[m[32m    font-size: 22px;[m
+[32m+[m[32m    margin: 12px 0;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.project-card p {[m
+[32m+[m[32m    color: var(--muted);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.category {[m
+[32m+[m[32m    font-size: 12px;[m
+[32m+[m[32m    text-transform: uppercase;[m
+[32m+[m[32m    color: var(--primary);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.technology {[m
+[32m+[m[32m    color: var(--primary);[m
+[32m+[m[32m    font-size: 13px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* =========================[m
+[32m+[m[32m   Habilidades[m
+[32m+[m[32m   ========================= */[m
+[32m+[m
+[32m+[m[32m.skills {[m
+[32m+[m[32m    display: flex;[m
+[32m+[m[32m    flex-wrap: wrap;[m
+[32m+[m[32m    gap: 12px;[m
+[32m+[m[32m    margin-top: 25px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.skills span {[m
+[32m+[m[32m    background-color: var(--surface);[m
+[32m+[m[32m    border: 1px solid var(--border);[m
+[32m+[m[32m    border-radius: 6px;[m
+[32m+[m[32m    padding: 8px 16px;[m
+[32m+[m[32m    color: var(--primary);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* =========================[m
+[32m+[m[32m   Pie de página[m
+[32m+[m[32m   ========================= */[m
+[32m+[m
+[32m+[m[32m.footer {[m
+[32m+[m[32m    border-top: 1px solid var(--border);[m
+[32m+[m[32m    padding: 40px 0;[m
+[32m+[m[32m    color: var(--muted);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* =========================[m
+[32m+[m[32m   Diseño adaptable[m
+[32m+[m[32m   ========================= */[m
+[32m+[m
+[32m+[m[32m@media (max-width: 900px) {[m
+[32m+[m
+[32m+[m[32m    .project-grid {[m
+[32m+[m[32m        grid-template-columns: repeat(2, 1fr);[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m@media (max-width: 600px) {[m
+[32m+[m
+[32m+[m[32m    .navbar {[m
+[32m+[m[32m        flex-direction: column;[m
+[32m+[m[32m        padding: 15px 0;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    .nav-links {[m
+[32m+[m[32m        flex-wrap: wrap;[m
+[32m+[m[32m        justify-content: center;[m
+[32m+[m[32m        gap: 15px;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    .project-grid {[m
+[32m+[m[32m        grid-template-columns: 1fr;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    .hero {[m
+[32m+[m[32m        padding-top: 60px;[m
+[32m+[m[32m        padding-bottom: 60px;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m@media (prefers-reduced-motion: reduce) {[m
+[32m+[m
+[32m+[m[32m    html {[m
+[32m+[m[32m        scroll-behavior: auto;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    .project-card {[m
+[32m+[m[32m        transition: none;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    .project-card:hover {[m
+[32m+[m[32m        transform: none;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m
+[32m+[m[32m/* =========================[m
+[32m+[m[32m   Formulario de contacto[m
+[32m+[m[32m   ========================= */[m
+[32m+[m
+[32m+[m[32m.contact-form {[m
+[32m+[m[32m    max-width: 800px;[m
+[32m+[m[32m    margin-top: 30px;[m
+[32m+[m[32m    padding: 30px;[m
+[32m+[m[32m    background-color: var(--surface);[m
+[32m+[m[32m    border: 1px solid var(--border);[m
+[32m+[m[32m    border-radius: 12px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.form-row {[m
+[32m+[m[32m    display: grid;[m
+[32m+[m[32m    grid-template-columns: 1fr 1fr;[m
+[32m+[m[32m    gap: 20px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.form-group {[m
+[32m+[m[32m    display: flex;[m
+[32m+[m[32m    flex-direction: column;[m
+[32m+[m[32m    gap: 8px;[m
+[32m+[m[32m    margin-bottom: 20px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.form-group label {[m
+[32m+[m[32m    font-weight: bold;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.form-group input,[m
+[32m+[m[32m.form-group textarea,[m
+[32m+[m[32m.form-group select {[m
+[32m+[m[32m    width: 100%;[m
+[32m+[m[32m    min-width: 0;[m
+[32m+[m[32m    padding: 12px;[m
+[32m+[m[32m    border: 1px solid var(--border);[m
+[32m+[m[32m    border-radius: 6px;[m
+[32m+[m[32m    background-color: var(--background);[m
+[32m+[m[32m    color: var(--text);[m
+[32m+[m[32m    font: inherit;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.form-group input:focus,[m
+[32m+[m[32m.form-group textarea:focus,[m
+[32m+[m[32m.form-group select:focus {[m
+[32m+[m[32m    outline: 2px solid var(--primary);[m
+[32m+[m[32m    outline-offset: 2px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.form-group textarea {[m
+[32m+[m[32m    resize: vertical;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.consent {[m
+[32m+[m[32m    display: flex;[m
+[32m+[m[32m    align-items: flex-start;[m
+[32m+[m[32m    gap: 10px;[m
+[32m+[m[32m    color: var(--muted);[m
+[32m+[m[32m    font-size: 14px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.consent input {[m
+[32m+[m[32m    accent-color: var(--primary);[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.privacy-note {[m
+[32m+[m[32m    font-size: 13px;[m
+[32m+[m[32m    color: var(--muted);[m
+[32m+[m[32m    margin-bottom: 25px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.contact-form button {[m
+[32m+[m[32m    border: none;[m
+[32m+[m[32m    cursor: pointer;[m
+[32m+[m[32m    font-size: 15px;[m
+[32m+[m[32m    font-family: inherit;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m.contact-form button:disabled {[m
+[32m+[m[32m    opacity: 0.5;[m
+[32m+[m[32m    cursor: not-allowed;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Campo trampa para bots */[m
+[32m+[m
+[32m+[m[32m.honeypot {[m
+[32m+[m[32m    display: none;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Estado del envío */[m
+[32m+[m
+[32m+[m[32m#form-status {[m
+[32m+[m[32m    margin-top: 20px;[m
+[32m+[m[32m    font-size: 14px;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m#form-status.success {[m
+[32m+[m[32m    color: #4ade80;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m#form-status.error {[m
+[32m+[m[32m    color: #f87171;[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32m/* Adaptación para celulares */[m
+[32m+[m
+[32m+[m[32m@media (max-width: 600px) {[m
+[32m+[m
+[32m+[m[32m    .form-row {[m
+[32m+[m[32m        grid-template-columns: 1fr;[m
+[32m+[m[32m        gap: 0;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m    .contact-form {[m
+[32m+[m[32m        padding: 18px;[m
+[32m+[m[32m    }[m
+[32m+[m
+[32m+[m[32m}[m
+[1mdiff --git a/assets/js/main.js b/assets/js/main.js[m
+[1mnew file mode 100644[m
+[1mindex 0000000..c35e8ad[m
+[1m--- /dev/null[m
+[1m+++ b/assets/js/main.js[m
+[36m@@ -0,0 +1,84 @@[m
+[32m+[m
+[32m+[m[32m// Actualizar el año del pie de página.[m
+[32m+[m
+[32m+[m[32mconst year = document.getElementById("year");[m
+[32m+[m
+[32m+[m[32mif (year) {[m
+[32m+[m[32m    year.textContent = new Date().getFullYear();[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m
+[32m+[m[32m// Formulario de contacto.[m
+[32m+[m
+[32m+[m[32mconst form = document.getElementById("contact-form");[m
+[32m+[m[32mconst status = document.getElementById("form-status");[m
+[32m+[m[32mconst button = document.getElementById("submit-button");[m
+[32m+[m
+[32m+[m[32mif (form && status && button) {[m
+[32m+[m
+[32m+[m[32m    form.addEventListener("submit", async function (event) {[m
+[32m+[m
+[32m+[m[32m        event.preventDefault();[m
+[32m+[m
+[32m+[m[32m        if (!form.reportValidity()) {[m
+[32m+[m[32m            return;[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m        button.disabled = true;[m
+[32m+[m[32m        button.textContent = "Enviando...";[m
+[32m+[m
+[32m+[m[32m        status.textContent = "";[m
+[32m+[m[32m        status.className = "";[m
+[32m+[m
+[32m+[m[32m        try {[m
+[32m+[m
+[32m+[m[32m            const response = await fetch(form.action, {[m
+[32m+[m
+[32m+[m[32m                method: "POST",[m
+[32m+[m
+[32m+[m[32m                body: new FormData(form),[m
+[32m+[m
+[32m+[m[32m                headers: {[m
+[32m+[m[32m                    "Accept": "application/json"[m
+[32m+[m[32m                }[m
+[32m+[m
+[32m+[m[32m            });[m
+[32m+[m
+[32m+[m[32m            if (response.ok) {[m
+[32m+[m
+[32m+[m[32m                status.textContent =[m
+[32m+[m[32m                    "Mensaje enviado correctamente. Gracias por contactarme.";[m
+[32m+[m
+[32m+[m[32m                status.className = "success";[m
+[32m+[m
+[32m+[m[32m                form.reset();[m
+[32m+[m
+[32m+[m[32m            } else {[m
+[32m+[m
+[32m+[m[32m                status.textContent =[m
+[32m+[m[32m                    "No fue posible enviar el mensaje. Inténtalo nuevamente.";[m
+[32m+[m
+[32m+[m[32m                status.className = "error";[m
+[32m+[m
+[32m+[m[32m            }[m
+[32m+[m
+[32m+[m[32m        } catch (error) {[m
+[32m+[m
+[32m+[m[32m            status.textContent =[m
+[32m+[m[32m                "Error de conexión. Verifica tu acceso a Internet.";[m
+[32m+[m
+[32m+[m[32m            status.className = "error";[m
+[32m+[m
+[32m+[m[32m        } finally {[m
+[32m+[m
+[32m+[m[32m            button.disabled = false;[m
+[32m+[m
+[32m+[m[32m            button.textContent = "Enviar mensaje";[m
+[32m+[m
+[32m+[m[32m        }[m
+[32m+[m
+[32m+[m[32m    });[m
+[32m+[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m[32mconsole.log("Portfolio.Web iniciado correctamente");[m
+[1mdiff --git a/index.html b/index.html[m
+[1mindex b00f9b4..1e68815 100644[m
+[1m--- a/index.html[m
+[1m+++ b/index.html[m
+[36m@@ -1,29 +1,363 @@[m
+ [m
+[32m+[m
+ <!DOCTYPE html>[m
+ <html lang="es">[m
+[32m+[m
+ <head>[m
+     <meta charset="UTF-8">[m
+[31m-    <meta name="viewport" content="width=device-width, initial-scale=1.0">[m
+[31m-    <title>Jesús Garita | Portafolio</title>[m
+[32m+[m
+[32m+[m[32m    <meta name="viewport"[m
+[32m+[m[32m          content="width=device-width, initial-scale=1.0">[m
+[32m+[m
+[32m+[m[32m    <meta name="description"[m
+[32m+[m[32m          content="Portafolio profesional de Jesús Garita.[m
+[32m+[m[32m          Desarrollo de software, informática y soporte TIC.">[m
+[32m+[m
+[32m+[m[32m    <title>Jesús Garita | Portafolio profesional</title>[m
+[32m+[m
+[32m+[m[32m    <link rel="stylesheet" href="assets/css/styles.css">[m
+[32m+[m
+[32m+[m[32m    <script src="assets/js/main.js" defer></script>[m
+ </head>[m
+[32m+[m
+ <body>[m
+ [m
+[31m-    <h1>Jesús Eduardo Garita Obando</h1>[m
+[32m+[m[32m    <!-- Barra de navegación -->[m
+[32m+[m[32m    <header class="header">[m
+[32m+[m
+[32m+[m[32m        <nav class="navbar container">[m
+[32m+[m
+[32m+[m[32m            <a class="logo" href="#inicio">[m
+[32m+[m[32m                JG &lt;/&gt;[m
+[32m+[m[32m            </a>[m
+[32m+[m
+[32m+[m[32m            <ul class="nav-links">[m
+[32m+[m[32m                <li><a href="#inicio">Inicio</a></li>[m
+[32m+[m[32m                <li><a href="#proyectos">Proyectos</a></li>[m
+[32m+[m[32m                <li><a href="#perfil">Perfil</a></li>[m
+[32m+[m[32m                <li><a href="#contacto">Contacto</a></li>[m
+[32m+[m[32m            </ul>[m
+[32m+[m
+[32m+[m[32m        </nav>[m
+[32m+[m
+[32m+[m[32m    </header>[m
+[32m+[m
+[32m+[m[32m    <main>[m
+[32m+[m
+[32m+[m[32m        <!-- Presentación personal -->[m
+[32m+[m[32m        <section id="inicio" class="hero container">[m
+[32m+[m
+[32m+[m[32m            <span class="eyebrow">[m
+[32m+[m[32m                PORTAFOLIO PROFESIONAL[m
+[32m+[m[32m            </span>[m
+[32m+[m
+[32m+[m[32m            <h1>Jesús Eduardo<br>Garita Obando.</h1>[m
+[32m+[m
+[32m+[m[32m            <h2>Desarrollo de software | Informática | TIC</h2>[m
+[32m+[m
+[32m+[m[32m            <p>[m
+[32m+[m[32m                Construyendo soluciones tecnológicas[m
+[32m+[m[32m                para problemas reales, aplicando principios[m
+[32m+[m[32m                de arquitectura, seguridad y calidad[m
+[32m+[m[32m                de software.[m
+[32m+[m[32m            </p>[m
+[32m+[m
+[32m+[m[32m            <div class="hero-actions">[m
+[32m+[m
+[32m+[m[32m                <a href="#proyectos" class="btn btn-primary">[m
+[32m+[m[32m                    Explorar proyectos[m
+[32m+[m[32m                </a>[m
+[32m+[m
+[32m+[m[32m                <a href="https://github.com/JegorFG"[m
+[32m+[m[32m                   class="btn btn-secondary"[m
+[32m+[m[32m                   target="_blank"[m
+[32m+[m[32m                   rel="noopener noreferrer">[m
+[32m+[m[32m                    GitHub[m
+[32m+[m[32m                </a>[m
+[32m+[m
+[32m+[m[32m            </div>[m
+[32m+[m
+[32m+[m[32m        </section>[m
+[32m+[m
+[32m+[m[32m        <!-- Proyectos -->[m
+[32m+[m[32m        <section id="proyectos" class="section container">[m
+[32m+[m
+[32m+[m[32m            <span class="eyebrow">01 / PROYECTOS</span>[m
+[32m+[m
+[32m+[m[32m            <h2>Proyectos destacados</h2>[m
+[32m+[m
+[32m+[m[32m            <div class="project-grid">[m
+[32m+[m
+[32m+[m[32m                <article class="project-card">[m
+[32m+[m[32m                    <span class="category">Aplicación web</span>[m
+[32m+[m[32m                    <h3>AutoTec.Web</h3>[m
+[32m+[m[32m                    <p>[m
+[32m+[m[32m                        Sistema de gestión académica,[m
+[32m+[m[32m                        matrículas, grupos y pagos.[m
+[32m+[m[32m                    </p>[m
+[32m+[m[32m                    <span class="technology">[m
+[32m+[m[32m                        ASP.NET Core · EF Core · SQLite[m
+[32m+[m[32m                    </span>[m
+[32m+[m[32m                </article>[m
+[32m+[m
+[32m+[m[32m                <article class="project-card">[m
+[32m+[m[32m                    <span class="category">Escritorio</span>[m
+[32m+[m[32m                    <h3>BingoInfinity</h3>[m
+[32m+[m[32m                    <p>[m
+[32m+[m[32m                        Aplicación multiplataforma para[m
+[32m+[m[32m                        la organización de bingos.[m
+[32m+[m[32m                    </p>[m
+[32m+[m[32m                    <span class="technology">[m
+[32m+[m[32m                        C# · .NET · Avalonia UI[m
+[32m+[m[32m                    </span>[m
+[32m+[m[32m                </article>[m
+[32m+[m
+[32m+[m[32m                <article class="project-card">[m
+[32m+[m[32m                    <span class="category">Aplicación web</span>[m
+[32m+[m[32m                    <h3>Hotel Management</h3>[m
+[32m+[m[32m                    <p>[m
+[32m+[m[32m                        Sistema de gestión hotelera[m
+[32m+[m[32m                        y control de reservaciones.[m
+[32m+[m[32m                    </p>[m
+[32m+[m[32m                    <span class="technology">[m
+[32m+[m[32m                        ASP.NET Core MVC · REST API[m
+[32m+[m[32m                    </span>[m
+[32m+[m[32m                </article>[m
+[32m+[m
+[32m+[m[32m                <article class="project-card">[m
+[32m+[m[32m                    <span class="category">Backend</span>[m
+[32m+[m[32m                    <h3>Spring Boot Security API</h3>[m
+[32m+[m[32m                    <p>[m
+[32m+[m[32m                        API REST con autenticación[m
+[32m+[m[32m                        y autorización mediante JWT.[m
+[32m+[m[32m                    </p>[m
+[32m+[m[32m                    <span class="technology">[m
+[32m+[m[32m                        Java · Spring Boot · JWT[m
+[32m+[m[32m                    </span>[m
+[32m+[m[32m                </article>[m
+[32m+[m
+[32m+[m[32m                <article class="project-card">[m
+[32m+[m[32m                    <span class="category">Investigación</span>[m
+[32m+[m[32m                    <h3>FileOverlord Incident</h3>[m
+[32m+[m[32m                    <p>[m
+[32m+[m[32m                        Investigación y mitigación de[m
+[32m+[m[32m                        un incidente en Windows.[m
+[32m+[m[32m                    </p>[m
+[32m+[m[32m                    <span class="technology">[m
+[32m+[m[32m                        Windows · Procmon · Seguridad[m
+[32m+[m[32m                    </span>[m
+[32m+[m[32m                </article>[m
+[32m+[m
+[32m+[m[32m                <article class="project-card">[m
+[32m+[m[32m                    <span class="category">Arquitectura</span>[m
+[32m+[m[32m                    <h3>Lethe Knowledge System</h3>[m
+[32m+[m[32m                    <p>[m
+[32m+[m[32m                        Marco de gestión del conocimiento,[m
+[32m+[m[32m                        protocolos y arquitectura cognitiva.[m
+[32m+[m[32m                    </p>[m
+[32m+[m[32m                    <span class="technology">[m
+[32m+[m[32m                        IA · ADR · Arquitectura[m
+[32m+[m[32m                    </span>[m
+[32m+[m[32m                </article>[m
+[32m+[m
+[32m+[m[32m            </div>[m
+[32m+[m
+[32m+[m[32m        </section>[m
+[32m+[m
+[32m+[m[32m        <!-- Perfil profesional -->[m
+[32m+[m[32m        <section id="perfil" class="section container">[m
+[32m+[m
+[32m+[m[32m            <span class="eyebrow">02 / PERFIL</span>[m
+[32m+[m
+[32m+[m[32m            <h2>Sobre mí</h2>[m
+[32m+[m
+[32m+[m[32m            <p>[m
+[32m+[m[32m                Diplomado en Informática, con experiencia[m
+[32m+[m[32m                en el sector público, desarrollo de[m
+[32m+[m[32m                aplicaciones, docencia en programación[m
+[32m+[m[32m                y resolución de problemas tecnológicos.[m
+[32m+[m[32m            </p>[m
+[32m+[m
+[32m+[m[32m            <div class="skills">[m
+[32m+[m[32m                <span>C#</span>[m
+[32m+[m[32m                <span>.NET</span>[m
+[32m+[m[32m                <span>Java</span>[m
+[32m+[m[32m                <span>SQL</span>[m
+[32m+[m[32m                <span>Git</span>[m
+[32m+[m[32m                <span>Redes</span>[m
+[32m+[m[32m                <span>Ciberseguridad</span>[m
+[32m+[m[32m            </div>[m
+[32m+[m
+[32m+[m[32m        </section>[m
+[32m+[m
+[32m+[m
+[32m+[m[32m        <!-- Formulario de contacto -->[m
+[32m+[m[32m        <section id="contacto" class="section container">[m
+[32m+[m
+[32m+[m[32m            <span class="eyebrow">03 / CONTACTO</span>[m
+[32m+[m
+[32m+[m[32m            <h2>Hablemos de tu próximo proyecto</h2>[m
+ [m
+[31m-    <h2>Portafolio profesional de informática</h2>[m
+[32m+[m[32m            <p>[m
+[32m+[m[32m                ¿Tienes una oportunidad laboral,[m
+[32m+[m[32m                una propuesta o necesitas una solución[m
+[32m+[m[32m                tecnológica? Puedes contactarme.[m
+[32m+[m[32m            </p>[m
+ [m
+[31m-    <p>Desarrollo de software, soporte TIC y ciberseguridad.</p>[m
+[32m+[m[32m            <form id="contact-form"[m
+[32m+[m[32m                class="contact-form"[m
+[32m+[m[32m                action="https://formspree.io/f/mljnjgld"[m
+[32m+[m[32m                method="POST">[m
+ [m
+[31m-    <h2>Mis proyectos</h2>[m
+[32m+[m[32m                <div class="form-row">[m
+ [m
+[31m-    <ul>[m
+[31m-        <li>AutoTec.Web</li>[m
+[31m-        <li>BingoInfinity</li>[m
+[31m-        <li>Hotel Management</li>[m
+[31m-        <li>Spring Boot Security API</li>[m
+[31m-        <li>Lethe Knowledge System</li>[m
+[31m-        <li>FileOverlord Incident</li>[m
+[31m-    </ul>[m
+[32m+[m[32m                    <div class="form-group">[m
+[32m+[m
+[32m+[m[32m                        <label for="name">Nombre completo</label>[m
+[32m+[m
+[32m+[m[32m                        <input type="text"[m
+[32m+[m[32m                            id="name"[m
+[32m+[m[32m                            name="name"[m
+[32m+[m[32m                            autocomplete="name"[m
+[32m+[m[32m                            minlength="2"[m
+[32m+[m[32m                            maxlength="100"[m
+[32m+[m[32m                            required>[m
+[32m+[m
+[32m+[m[32m                    </div>[m
+[32m+[m
+[32m+[m[32m                    <div class="form-group">[m
+[32m+[m
+[32m+[m[32m                        <label for="email">Correo electrónico</label>[m
+[32m+[m
+[32m+[m[32m                        <input type="email"[m
+[32m+[m[32m                            id="email"[m
+[32m+[m[32m                            name="email"[m
+[32m+[m[32m                            autocomplete="email"[m
+[32m+[m[32m                            maxlength="254"[m
+[32m+[m[32m                            required>[m
+[32m+[m
+[32m+[m[32m                    </div>[m
+[32m+[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m                <div class="form-group">[m
+[32m+[m
+[32m+[m[32m                    <label for="subject">Motivo del contacto</label>[m
+[32m+[m
+[32m+[m[32m                    <select id="subject"[m
+[32m+[m[32m                            name="subject"[m
+[32m+[m[32m                            required>[m
+[32m+[m
+[32m+[m[32m                        <option value="" disabled selected>[m
+[32m+[m[32m                            Selecciona una opción[m
+[32m+[m[32m                        </option>[m
+[32m+[m
+[32m+[m[32m                        <option value="Oportunidad laboral">[m
+[32m+[m[32m                            Oportunidad laboral[m
+[32m+[m[32m                        </option>[m
+[32m+[m
+[32m+[m[32m                        <option value="Proyecto de software">[m
+[32m+[m[32m                            Proyecto de software[m
+[32m+[m[32m                        </option>[m
+[32m+[m
+[32m+[m[32m                        <option value="Soporte TIC">[m
+[32m+[m[32m                            Soporte TIC[m
+[32m+[m[32m                        </option>[m
+[32m+[m
+[32m+[m[32m                        <option value="Consulta académica">[m
+[32m+[m[32m                            Consulta académica[m
+[32m+[m[32m                        </option>[m
+[32m+[m
+[32m+[m[32m                        <option value="Otro">[m
+[32m+[m[32m                            Otro[m
+[32m+[m[32m                        </option>[m
+[32m+[m
+[32m+[m[32m                    </select>[m
+[32m+[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m                <div class="form-group">[m
+[32m+[m
+[32m+[m[32m                    <label for="message">Mensaje</label>[m
+[32m+[m
+[32m+[m[32m                    <textarea id="message"[m
+[32m+[m[32m                            name="message"[m
+[32m+[m[32m                            rows="6"[m
+[32m+[m[32m                            minlength="10"[m
+[32m+[m[32m                            maxlength="2000"[m
+[32m+[m[32m                            required></textarea>[m
+[32m+[m
+[32m+[m[32m                </div>[m
+[32m+[m
+[32m+[m[32m                <!-- Honeypot: protección básica contra bots -->[m
+[32m+[m[32m                <input type="text"[m
+[32m+[m[32m                    name="_gotcha"[m
+[32m+[m[32m                    class="honeypot"[m
+[32m+[m[32m                    tabindex="-1"[m
+[32m+[m[32m                    autocomplete="off"[m
+[32m+[m[32m                    aria-hidden="true">[m
+[32m+[m
+[32m+[m[32m                <label class="consent">[m
+[32m+[m
+[32m+[m[32m                    <input type="checkbox"[m
+[32m+[m[32m                        name="consent"[m
+[32m+[m[32m                        value="accepted"[m
+[32m+[m[32m                        required>[m
+[32m+[m
+[32m+[m[32m                    <span>[m
+[32m+[m[32m                        Acepto que mis datos sean utilizados[m
+[32m+[m[32m                        para responder a mi consulta.[m
+[32m+[m[32m                    </span>[m
+[32m+[m
+[32m+[m[32m                </label>[m
+[32m+[m
+[32m+[m[32m                <p class="privacy-note">[m
+[32m+[m[32m                    Los mensajes se procesan mediante Formspree.[m
+[32m+[m[32m                    No incluyas contraseñas, datos bancarios[m
+[32m+[m[32m                    ni información confidencial.[m
+[32m+[m[32m                </p>[m
+[32m+[m
+[32m+[m[32m                <button type="submit"[m
+[32m+[m[32m                        id="submit-button"[m
+[32m+[m[32m                        class="btn btn-primary">[m
+[32m+[m
+[32m+[m[32m                    Enviar mensaje[m
+[32m+[m
+[32m+[m[32m                </button>[m
+[32m+[m
+[32m+[m[32m                <p id="form-status"[m
+[32m+[m[32m                role="status"[m
+[32m+[m[32m                aria-live="polite"></p>[m
+[32m+[m
+[32m+[m[32m            </form>[m
+[32m+[m
+[32m+[m[32m        </section>[m
+[32m+[m
+[32m+[m[32m    </main>[m
+[32m+[m
+[32m+[m[32m    <!-- Pie de página -->[m
+[32m+[m[32m    <footer class="footer">[m
+[32m+[m
+[32m+[m[32m        <div class="container">[m
+[32m+[m
+[32m+[m[32m            <h2>Contacto</h2>[m
+[32m+[m
+[32m+[m[32m            <p>Disponible para oportunidades profesionales[m
+[32m+[m[32m               y proyectos tecnológicos.</p>[m
+[32m+[m
+[32m+[m[32m            <a href="https://github.com/JegorFG">[m
+[32m+[m[32m                GitHub[m
+[32m+[m[32m            </a>[m
+[32m+[m
+[32m+[m[32m            <p>[m
+[32m+[m[32m                &copy; <span id="year"></span>[m
+[32m+[m[32m                Jesús Eduardo Garita Obando.[m
+[32m+[m[32m            </p>[m
+[32m+[m
+[32m+[m[32m        </div>[m
+[32m+[m
+[32m+[m[32m    </footer>[m
+ [m
+ </body>[m
+[32m+[m
+ </html>[m
